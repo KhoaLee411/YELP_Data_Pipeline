@@ -1,0 +1,12 @@
+data/
+
+.env
+
+.conda/
+
+__pycache__/
+*.pyc
+
+.vscode/
+
+jars/

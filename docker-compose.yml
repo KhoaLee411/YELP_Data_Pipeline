@@ -1,0 +1,20 @@
+
+services:
+  minio:
+    image: minio/minio
+    container_name: data-lake-minio
+    hostname: minio
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_storage:/data
+    environment:
+      MINIO_ACCESS_KEY: ${MINIO_ACCESS_KEY}
+      MINIO_SECRET_KEY: ${MINIO_SECRET_KEY}
+    command: server --console-address ":9001" /data
+
+  
+
+volumes:
+  minio_storage:
