@@ -1,7 +1,7 @@
  python-dotenv
- pandas
  minio
  s3fs
  PyYAML
  pyspark
  pyarrow
+ delta-spark

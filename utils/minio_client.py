@@ -25,3 +25,36 @@ class MinIOClient:
             print(f"Bucket {bucket_name} created successfully!")
         else:
             print(f"Bucket {bucket_name} already exists, skip creating!")
+    
+    def list_parquet_files(self, bucket_name, prefix=""):
+        client = self.create_conn()
+
+        # List all objects in the bucket with the given prefix
+        objects = client.list_objects(bucket_name, prefix=prefix, recursive=True)
+        # Filter and collect Parquet file names
+        parquet_files = [obj.object_name for obj in objects if obj.object_name.endswith('.parquet')]
+            
+        return parquet_files
+    
+
+    def list_table_folders(self, bucket_name, prefix=""):
+        """
+        Return table folders, e.g:
+        silver_data/business.parquet
+        silver_data/review.parquet
+        """
+        client = self.create_conn()
+
+        objects = client.list_objects(
+            bucket_name=bucket_name,
+            prefix=prefix.rstrip("/") + "/",
+            recursive=False
+        )
+
+        folders = [
+            obj.object_name.rstrip("/")
+            for obj in objects
+            if obj.is_dir
+        ]
+
+        return folders
