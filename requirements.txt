@@ -1,1 +1,7 @@
-python-dotenv
+ python-dotenv
+ pandas
+ minio
+ s3fs
+ PyYAML
+ pyspark
+ pyarrow
